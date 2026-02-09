@@ -1,0 +1,132 @@
+:root {
+    --bg-color: #121212;
+    --calc-bg: #1e1e1e;
+    --btn-bg: #2d2d2d;
+    --btn-hover: #3d3d3d;
+    --accent-color: #bb86fc;
+    --operator-color: #03dac6;
+    --text-main: #ffffff;
+    --text-sec: #a0a0a0;
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: var(--text-main);
+}
+
+.calculator-container {
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.calculator {
+    background-color: var(--calc-bg);
+    border-radius: 20px;
+    padding: 20px;
+    width: 320px;
+}
+
+.display {
+    background-color: transparent;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    height: 100px;
+    margin-bottom: 20px;
+    padding: 10px;
+    word-break: break-all;
+    word-wrap: break-word;
+}
+
+.previous-operand {
+    color: var(--text-sec);
+    font-size: 1rem;
+    height: 1.2rem;
+}
+
+.current-operand {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    background-color: var(--btn-bg);
+    border: none;
+    border-radius: 50%;
+    height: 60px;
+    width: 60px;
+    font-size: 1.25rem;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.operator {
+    color: var(--operator-color);
+    font-weight: 600;
+}
+
+.action {
+    color: #cf6679;
+    font-weight: 600;
+}
+
+.equals {
+    background-color: var(--accent-color);
+    color: #121212;
+    border-radius: 30px;
+    grid-column: span 1; /* Reset to 1 if it was previously spanning */
+}
+
+.equals:hover {
+    background-color: #a370f7;
+}
+
+.zero {
+    grid-column: span 2;
+    width: 100%;
+    border-radius: 30px;
+    justify-content: flex-start;
+    padding-left: 25px;
+}
+
+/* Glassmorphism subtle effect */
+.calculator {
+    background: rgba(30, 30, 30, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
